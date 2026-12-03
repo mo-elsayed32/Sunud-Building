@@ -69,6 +69,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .ch{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.ch button{display:inline-flex;gap:6px;align-items:center;min-height:40px}
 .flat .ch{margin:8px 0 2px}.flat .ch button{min-height:32px;font-size:13px;padding:0 12px}
 .stf{margin:8px 0 2px}.stf button{min-height:32px;font-size:13px;padding:0 12px}
+.tm .hd{font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;background:#ffffff14;color:var(--mu);margin-inline-start:6px}
 #ts{position:fixed;z-index:20;top:max(10px,env(safe-area-inset-top));inset-inline:12px;margin:0 auto;max-width:360px;background:#3a1620;border:1px solid #ef4444;color:#ffd7d7;border-radius:999px;padding:10px 16px;text-align:center}
 .ch2{display:flex;gap:8px}.ch2 button{flex:1}
 .sm{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.sm span{border:1px solid var(--ln);border-radius:10px;padding:2px 10px;font-size:13px}
@@ -268,6 +269,7 @@ button{transition:background .15s,transform .22s cubic-bezier(.34,1.56,.64,1)}.n
 const API='https://script.google.com/macros/s/AKfycbyqxqtRk6KDp-QaaLzoaes_rI3kXp35IAcgzNqZBGkDNJlmKAL2Q_eJX8GdRhDz_YKb/exec';
 const W={sayed:['محمّـد السيّد','#3b82f6'],refaat:['محمّـد رفعـت','#22c55e'],karim:['كريـم','#a855f7'],doaa:['دُعَـاء','#f8fafc'],ali:['علي','#facc15']},K=Object.keys(W);
 const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const HOLD=['ali'];
 const nm=k=>W[k][0],co=k=>W[k][1];
 let frs=new Set(),c8=0,crr={},crx={},ced={},cty=[],edt=0,lty=0,ntl=null,nrl=0,rto=0,c6=0,c7=0,c9=0,sv=0,cOK=null,msgs=[],cseen=null,con=[],crecv=0,csince=0,conv=null,rd={},rs={},rdn=0,tk=0,cv=0,csig='',stick=0,sndg=0,lk=[],opn={},me,code,st,adm,raw='',tab='h',viewB=0,sheet=0,hs='o',hp='all',hq2='',rv=0,dec={},busy={},seen=null,tm;
 $('names').innerHTML=K.map(k=>`<button id="n_${k}" onclick="pick('${k}')"><i class="dot" style="background:${co(k)}"></i>${nm(k)}</button>`).join('');
@@ -575,7 +577,7 @@ function team(){
  const req=(st.reqs.length+dqs().length+lk.length)&&adm?`<div class="row sp rq"><span>طلبات</span><button class="p" onclick="setTab('s')">${st.reqs.length+dqs().length+lk.length}</button></div>`:'';
  const anyF=!!q||hp!=='all'||hs!=='o';
  const cards=list.map(k=>{const m=own1(ts,k),mt=ts.filter(t=>t.owner===k&&sf(t)&&mq(t)),op=!!opn[k]||(anyF&&mt.length>0);
-  return `<div class="tm"><button class="th" onclick="tg('${k}')" aria-expanded="${op}"><i class="dot" style="background:${co(k)}"></i><b>${nm(k)}</b>${pd(k)}<span class="mu">${m.a.length?m.dn+'/'+m.a.length:'—'}</span><span class="bar"><i style="width:${m.p}%;background:${co(k)}"></i></span><span class="chv">${op?'⌃':'⌄'}</span></button>${op?`<div class="tb">${tasks(mt,!live)}</div>`:''}</div>`}).join('');
+  return `<div class="tm"><button class="th" onclick="tg('${k}')" aria-expanded="${op}"><i class="dot" style="background:${co(k)}"></i><b>${nm(k)}</b>${pd(k)}${HOLD.includes(k)?'<b class="hd">Hold</b>':''}<span class="mu">${m.a.length?m.dn+'/'+m.a.length:'—'}</span><span class="bar"><i style="width:${m.p}%;background:${co(k)}"></i></span><span class="chv">${op?'⌃':'⌄'}</span></button>${op?`<div class="tb">${tasks(mt,!live)}</div>`:''}</div>`}).join('');
  const bar=`<div class="hf"><input id="hq2" type="text" placeholder="بحث" value="${E(hq2)}" oninput="hq2f(this.value)" aria-label="بحث في الفريق"></div><div class="ch">${[['all','الكل']].concat(K.map(k=>[k,nm(k)])).map(([v,l])=>`<button class="${hp===v?'on':''}" onclick="hpf('${v}')">${v==='all'?'':`<i class="dot" style="background:${co(v)}"></i>`}${l}</button>`).join('')}</div><div class="ch"><button class="${hs==='o'?'on':''}" onclick="hst('o')">مفتوحة</button><button class="${hs==='d'?'on':''}" onclick="hst('d')">خلصت</button></div>`;
  return `<div class="home"><div class="l">${scn(ts,vb,live,o)}</div><div class="r"><section class="flat teamc">${bar}${req}${cards}</section></div></div>`;
 }
